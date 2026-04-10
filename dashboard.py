@@ -10,10 +10,12 @@ st.set_page_config(
 )
 
 @st.cache_data
+@st.cache_data
 def load_data():
-    conn = sqlite3.connect("weather.db")
-    df = pd.read_sql("SELECT * FROM weather ORDER BY date ASC", conn)
-    conn.close()
+    import os
+    from pathlib import Path
+    base = Path(__file__).parent
+    df = pd.read_csv(base / "weather_data.csv")
     df["date"] = pd.to_datetime(df["date"])
     return df
 
